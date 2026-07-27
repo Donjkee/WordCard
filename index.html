@@ -4,54 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WordCard — картки для вивчання мов</title>
-  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="layout">
-    <aside class="sidebar">
-      <h2>Теми</h2>
-      <ul class="topic-list" id="topicList">
-        <!-- теми підвантажуються з data/topics.json -->
-      </ul>
-    </aside>
-
-    <main class="app">
-      <h1 id="topicTitle">WordCard</h1>
-      <p class="counter"><span id="current">1</span> / <span id="total">0</span></p>
-
-      <div class="card" id="card">
-        <div class="card-inner">
-          <div class="card-face card-front">
-            <span id="frontText">...</span>
-          </div>
-          <div class="card-face card-back">
-            <span id="backText">...</span>
-          </div>
-        </div>
-      </div>
-
-      <p class="hint">Клікни на картку, щоб перевернути</p>
-
-      <div class="controls">
-        <button id="prevBtn">← Назад</button>
-        <button id="shuffleBtn">🔀 Перемішати</button>
-        <button id="nextBtn">Далі →</button>
-      </div>
-
-      <button id="showAllBtn" class="show-all-btn">📋 Усі слова теми</button>
-    </main>
-  </div>
-
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal">
-      <div class="modal-header">
-        <h2 id="modalTitle">Усі слова</h2>
-        <button id="closeModalBtn" class="modal-close">✕</button>
-      </div>
-      <ul class="word-list" id="wordList"></ul>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

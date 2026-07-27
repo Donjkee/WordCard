@@ -1,0 +1,95 @@
+import { useEffect, useState } from "react";
+import { useAuth } from "./contexts/AuthContext";
+import { useTopics } from "./hooks/useTopics";
+import { useCards } from "./hooks/useCards";
+import { useFlashcards } from "./hooks/useFlashcards";
+import Sidebar from "./components/Sidebar";
+import Flashcard from "./components/Flashcard";
+import Controls from "./components/Controls";
+import WordListModal from "./components/WordListModal";
+import LoginPage from "./components/LoginPage";
+
+export default function App() {
+  const { user, loading: authLoading } = useAuth();
+  const { topics, addTopic } = useTopics();
+  const [selectedTopicId, setSelectedTopicId] = useState(null);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!selectedTopicId && topics.length) {
+      setSelectedTopicId(topics[0].id);
+    }
+  }, [topics, selectedTopicId]);
+
+  const selectedTopic = topics.find((t) => t.id === selectedTopicId);
+  const { cards, addCard, deleteCard } = useCards(selectedTopicId);
+  const { order, currentIndex, flipped, backText, frontText, nextCard, prevCard, shuffle, flipOrNext } =
+    useFlashcards(cards);
+
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.code === "Escape") {
+        setModalOpen(false);
+        return;
+      }
+      if (modalOpen) return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipOrNext();
+      } else if (e.code === "ArrowRight") {
+        nextCard();
+      } else if (e.code === "ArrowLeft") {
+        prevCard();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [modalOpen, flipOrNext, nextCard, prevCard]);
+
+  if (authLoading) {
+    return <div className="auth-loading">Завантаження...</div>;
+  }
+
+  if (!user) {
+    return <LoginPage />;
+  }
+
+  return (
+    <div className="layout">
+      <Sidebar
+        topics={topics}
+        selectedTopicId={selectedTopicId}
+        onSelectTopic={(id) => setSelectedTopicId(id)}
+        onAddTopic={addTopic}
+      />
+
+      <main className="app">
+        <h1>{selectedTopic?.name ?? "WordCard"}</h1>
+        <p className="counter">
+          <span>{order.length ? currentIndex + 1 : 0}</span> / <span>{order.length}</span>
+        </p>
+
+        <Flashcard frontText={frontText} backText={backText} flipped={flipped} onClick={flipOrNext} />
+
+        <p className="hint">Клікни на картку, щоб перевернути</p>
+
+        <Controls onPrev={prevCard} onShuffle={shuffle} onNext={nextCard} />
+
+        <button className="show-all-btn" onClick={() => setModalOpen(true)}>
+          📋 Усі слова теми
+        </button>
+      </main>
+
+      <WordListModal
+        open={modalOpen}
+        topicName={selectedTopic?.name}
+        cards={cards}
+        onClose={() => setModalOpen(false)}
+        onAddCard={addCard}
+        onDeleteCard={deleteCard}
+      />
+    </div>
+  );
+}
