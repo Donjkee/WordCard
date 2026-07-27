@@ -1,0 +1,12 @@
+[
+  { "front": "Хліб", "back": "Bread" },
+  { "front": "Молоко", "back": "Milk" },
+  { "front": "Яблуко", "back": "Apple" },
+  { "front": "М'ясо", "back": "Meat" },
+  { "front": "Сир", "back": "Cheese" },
+  { "front": "Яйце", "back": "Egg" },
+  { "front": "Цукор", "back": "Sugar" },
+  { "front": "Сіль", "back": "Salt" },
+  { "front": "Чай", "back": "Tea" },
+  { "front": "Кава", "back": "Coffee" }
+]

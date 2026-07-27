@@ -1,0 +1,12 @@
+[
+  { "front": "Собака", "back": "Dog" },
+  { "front": "Кіт", "back": "Cat" },
+  { "front": "Кінь", "back": "Horse" },
+  { "front": "Корова", "back": "Cow" },
+  { "front": "Птах", "back": "Bird" },
+  { "front": "Риба", "back": "Fish" },
+  { "front": "Миша", "back": "Mouse" },
+  { "front": "Ведмідь", "back": "Bear" },
+  { "front": "Лев", "back": "Lion" },
+  { "front": "Слон", "back": "Elephant" }
+]

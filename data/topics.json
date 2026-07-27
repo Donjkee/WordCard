@@ -1,0 +1,11 @@
+[
+  { "id": "greetings", "name": "Привітання", "file": "data/greetings.json" },
+  { "id": "animals", "name": "Тварини", "file": "data/animals.json" },
+  { "id": "nature", "name": "Природа", "file": "data/nature.json" },
+  { "id": "food", "name": "Їжа", "file": "data/food.json" },
+  { "id": "house", "name": "Дім", "file": "data/house.json" },
+  { "id": "furniture", "name": "Меблі", "file": "data/furniture.json" },
+  { "id": "kitchen", "name": "Кухня", "file": "data/kitchen.json" },
+  { "id": "bathroom", "name": "Ванна кімната", "file": "data/bathroom.json" },
+  { "id": "cleaning", "name": "Прибирання", "file": "data/cleaning.json" }
+]

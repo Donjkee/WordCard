@@ -1,0 +1,12 @@
+[
+  { "front": "Привіт", "back": "Hello" },
+  { "front": "Дякую", "back": "Thank you" },
+  { "front": "Будь ласка", "back": "Please" },
+  { "front": "Так", "back": "Yes" },
+  { "front": "Ні", "back": "No" },
+  { "front": "Добрий день", "back": "Good afternoon" },
+  { "front": "До побачення", "back": "Goodbye" },
+  { "front": "Добраніч", "back": "Good night" },
+  { "front": "Смачного", "back": "Enjoy your meal" },
+  { "front": "Вибачте", "back": "Sorry" }
+]

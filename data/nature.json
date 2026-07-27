@@ -1,0 +1,12 @@
+[
+  { "front": "Сонце", "back": "Sun" },
+  { "front": "Місяць", "back": "Moon" },
+  { "front": "Зірка", "back": "Star" },
+  { "front": "Вода", "back": "Water" },
+  { "front": "Небо", "back": "Sky" },
+  { "front": "Гора", "back": "Mountain" },
+  { "front": "Річка", "back": "River" },
+  { "front": "Ліс", "back": "Forest" },
+  { "front": "Море", "back": "Sea" },
+  { "front": "Дерево", "back": "Tree" }
+]
