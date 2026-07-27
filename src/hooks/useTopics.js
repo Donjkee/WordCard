@@ -8,10 +8,16 @@ export function useTopics() {
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
+    if (!user) {
+      setTopics([]);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     const { data, error } = await supabase
       .from("topics")
       .select("*")
+      .eq("owner_id", user.id)
       .order("created_at", { ascending: true });
 
     if (error) {
@@ -21,7 +27,7 @@ export function useTopics() {
       setTopics(data);
     }
     setLoading(false);
-  }, []);
+  }, [user]);
 
   useEffect(() => {
     refresh();

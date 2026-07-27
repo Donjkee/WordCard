@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "./contexts/AuthContext";
+import { useBootstrap } from "./hooks/useBootstrap";
 import { useTopics } from "./hooks/useTopics";
 import { useCards } from "./hooks/useCards";
 import { useFlashcards } from "./hooks/useFlashcards";
@@ -11,6 +12,7 @@ import LoginPage from "./components/LoginPage";
 
 export default function App() {
   const { user, loading: authLoading } = useAuth();
+  const bootstrapped = useBootstrap(user);
   const { topics, addTopic } = useTopics();
   const [selectedTopicId, setSelectedTopicId] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -22,7 +24,7 @@ export default function App() {
   }, [topics, selectedTopicId]);
 
   const selectedTopic = topics.find((t) => t.id === selectedTopicId);
-  const { cards, addCard, deleteCard } = useCards(selectedTopicId);
+  const { cards, addCard, updateCard, deleteCard } = useCards(selectedTopicId);
   const { order, currentIndex, flipped, backText, frontText, nextCard, prevCard, shuffle, flipOrNext } =
     useFlashcards(cards);
 
@@ -54,6 +56,10 @@ export default function App() {
 
   if (!user) {
     return <LoginPage />;
+  }
+
+  if (!bootstrapped) {
+    return <div className="auth-loading">Готуємо твої картки...</div>;
   }
 
   return (
@@ -88,6 +94,7 @@ export default function App() {
         cards={cards}
         onClose={() => setModalOpen(false)}
         onAddCard={addCard}
+        onUpdateCard={updateCard}
         onDeleteCard={deleteCard}
       />
     </div>

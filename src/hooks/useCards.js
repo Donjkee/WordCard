@@ -44,11 +44,23 @@ export function useCards(topicId) {
     return data;
   }
 
+  async function updateCard(cardId, front, back) {
+    const { data, error } = await supabase
+      .from("cards")
+      .update({ front, back })
+      .eq("id", cardId)
+      .select()
+      .single();
+    if (error) throw error;
+    setCards((prev) => prev.map((c) => (c.id === cardId ? data : c)));
+    return data;
+  }
+
   async function deleteCard(cardId) {
     const { error } = await supabase.from("cards").delete().eq("id", cardId);
     if (error) throw error;
     setCards((prev) => prev.filter((c) => c.id !== cardId));
   }
 
-  return { cards, loading, addCard, deleteCard, refresh };
+  return { cards, loading, addCard, updateCard, deleteCard, refresh };
 }

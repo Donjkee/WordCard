@@ -418,6 +418,40 @@ button:hover {
   color: #ff7a7a;
 }
 
+.word-list .w-edit {
+  padding: 2px 8px;
+  font-size: 12px;
+  background: transparent;
+  color: #9a9ab0;
+}
+
+.word-list .w-edit:hover {
+  background: #3d3d58;
+  color: #eaeaf0;
+}
+
+.w-edit-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.w-edit-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #2e2e42;
+  background: #17171f;
+  color: #eaeaf0;
+  font-size: 14px;
+}
+
+.w-edit-form button {
+  padding: 4px 10px;
+}
+
 /* Login page */
 
 .auth-loading {
