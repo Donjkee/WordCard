@@ -77,7 +77,14 @@ export default function App() {
           <span>{order.length ? currentIndex + 1 : 0}</span> / <span>{order.length}</span>
         </p>
 
-        <Flashcard frontText={frontText} backText={backText} flipped={flipped} onClick={flipOrNext} />
+        <Flashcard
+          frontText={frontText}
+          backText={backText}
+          flipped={flipped}
+          onClick={flipOrNext}
+          onSwipeLeft={nextCard}
+          onSwipeRight={prevCard}
+        />
 
         <p className="hint">Клікни на картку, щоб перевернути</p>
 

@@ -87,6 +87,7 @@ h1 {
   margin: 0 auto;
   perspective: 1000px;
   cursor: pointer;
+  touch-action: pan-y;
 }
 
 .card-inner {
