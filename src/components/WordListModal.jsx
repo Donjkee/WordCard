@@ -4,10 +4,12 @@ export default function WordListModal({
   open,
   topicName,
   cards,
+  isLikedView,
   onClose,
   onAddCard,
   onUpdateCard,
   onDeleteCard,
+  onToggleLike,
 }) {
   const [front, setFront] = useState("");
   const [back, setBack] = useState("");
@@ -78,6 +80,13 @@ export default function WordListModal({
               </li>
             ) : (
               <li key={card.id}>
+                <button
+                  className={`w-like${card.liked ? " liked" : ""}`}
+                  onClick={() => onToggleLike(card.id, !card.liked)}
+                  aria-label={card.liked ? "Прибрати з улюблених" : "Додати в улюблені"}
+                >
+                  {card.liked ? "❤️" : "🤍"}
+                </button>
                 <span className="w-front">{card.front}</span>
                 <span className="w-back">{card.back}</span>
                 <button className="w-edit" onClick={() => startEdit(card)}>
@@ -91,12 +100,14 @@ export default function WordListModal({
           )}
         </ul>
 
-        <form className="add-card-form" onSubmit={handleAdd}>
-          <input value={front} onChange={(e) => setFront(e.target.value)} placeholder="Слово" />
-          <input value={back} onChange={(e) => setBack(e.target.value)} placeholder="Переклад" />
-          {error && <p className="auth-error">{error}</p>}
-          <button type="submit">Додати картку</button>
-        </form>
+        {!isLikedView && (
+          <form className="add-card-form" onSubmit={handleAdd}>
+            <input value={front} onChange={(e) => setFront(e.target.value)} placeholder="Слово" />
+            <input value={back} onChange={(e) => setBack(e.target.value)} placeholder="Переклад" />
+            {error && <p className="auth-error">{error}</p>}
+            <button type="submit">Додати картку</button>
+          </form>
+        )}
       </div>
     </div>
   );

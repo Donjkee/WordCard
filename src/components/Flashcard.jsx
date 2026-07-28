@@ -2,7 +2,16 @@ import { useRef } from "react";
 
 const SWIPE_THRESHOLD = 50;
 
-export default function Flashcard({ frontText, backText, flipped, onClick, onSwipeLeft, onSwipeRight }) {
+export default function Flashcard({
+  frontText,
+  backText,
+  flipped,
+  liked,
+  onClick,
+  onToggleLike,
+  onSwipeLeft,
+  onSwipeRight,
+}) {
   const touchStart = useRef(null);
 
   function handleTouchStart(e) {
@@ -30,6 +39,17 @@ export default function Flashcard({ frontText, backText, flipped, onClick, onSwi
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
+      <button
+        type="button"
+        className={`like-btn${liked ? " liked" : ""}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          onToggleLike?.();
+        }}
+        aria-label={liked ? "Прибрати з улюблених" : "Додати в улюблені"}
+      >
+        {liked ? "❤️" : "🤍"}
+      </button>
       <div className="card-inner">
         <div className="card-face card-front">
           <span>{frontText || "..."}</span>

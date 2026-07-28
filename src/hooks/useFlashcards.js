@@ -8,8 +8,22 @@ export function useFlashcards(cards) {
   const [flipped, setFlipped] = useState(false);
   const [backText, setBackText] = useState("");
   const backTextTimer = useRef(null);
+  const prevIdsRef = useRef(null);
 
   useEffect(() => {
+    const ids = cards
+      .map((c) => c.id)
+      .sort()
+      .join(",");
+
+    // Same set of cards as before (e.g. a like toggle just refreshed the
+    // data) - keep the current shuffle order/position instead of resetting.
+    if (ids === prevIdsRef.current) {
+      setOrder((prevOrder) => prevOrder.map((c) => cards.find((nc) => nc.id === c.id) ?? c));
+      return;
+    }
+
+    prevIdsRef.current = ids;
     setOrder(cards);
     setCurrentIndex(0);
     setFlipped(false);

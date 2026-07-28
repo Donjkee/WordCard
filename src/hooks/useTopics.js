@@ -44,5 +44,11 @@ export function useTopics() {
     return data;
   }
 
-  return { topics, loading, addTopic, refresh };
+  async function deleteTopic(topicId) {
+    const { error } = await supabase.from("topics").delete().eq("id", topicId);
+    if (error) throw error;
+    setTopics((prev) => prev.filter((t) => t.id !== topicId));
+  }
+
+  return { topics, loading, addTopic, deleteTopic, refresh };
 }

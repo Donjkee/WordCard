@@ -40,8 +40,15 @@ body {
   gap: 6px;
 }
 
+.topic-list li {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
 .topic-btn {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   text-align: left;
   padding: 10px 12px;
   border: none;
@@ -51,6 +58,22 @@ body {
   font-size: 14px;
   cursor: pointer;
   transition: background 0.2s;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topic-delete {
+  flex-shrink: 0;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: transparent;
+  color: #9a9ab0;
+  font-size: 13px;
+}
+
+.topic-delete:hover {
+  background: #3d3d58;
+  color: #ff7a7a;
 }
 
 .topic-btn:hover {
@@ -59,6 +82,16 @@ body {
 
 .topic-btn.active {
   background: #4c5fd5;
+  color: #fff;
+}
+
+.liked-btn {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.liked-btn.active {
+  background: #d54c7a;
   color: #fff;
 }
 
@@ -82,12 +115,37 @@ h1 {
 }
 
 .card {
+  position: relative;
   width: 320px;
   height: 200px;
   margin: 0 auto;
   perspective: 1000px;
   cursor: pointer;
   touch-action: pan-y;
+}
+
+.like-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 2;
+  padding: 6px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+  transition: transform 0.15s;
+}
+
+.like-btn:hover {
+  background: transparent;
+  transform: scale(1.15);
+}
+
+.like-btn.liked {
+  transform: scale(1.05);
 }
 
 .card-inner {
@@ -231,6 +289,16 @@ button:hover {
   color: #9a9ab0;
 }
 
+.word-list .w-like {
+  padding: 2px 6px;
+  font-size: 14px;
+  background: transparent;
+}
+
+.word-list .w-like:hover {
+  background: #3d3d58;
+}
+
 @media (max-width: 700px) {
   .layout {
     flex-direction: column;
@@ -252,6 +320,10 @@ button:hover {
     overflow-x: auto;
     gap: 8px;
     padding-bottom: 4px;
+  }
+
+  .topic-list li {
+    flex-shrink: 0;
   }
 
   .topic-btn {

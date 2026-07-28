@@ -15,10 +15,15 @@ create table if not exists cards (
   front text not null,
   back text not null,
   owner_id uuid references auth.users(id) on delete cascade,
+  liked boolean not null default false,
   created_at timestamptz not null default now()
 );
 
+-- Safe to re-run: adds the column for databases created before it existed.
+alter table cards add column if not exists liked boolean not null default false;
+
 create index if not exists cards_topic_id_idx on cards(topic_id);
+create index if not exists cards_liked_idx on cards(owner_id, liked);
 
 alter table topics enable row level security;
 alter table cards enable row level security;

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import AuthPanel from "./AuthPanel";
+import { LIKED_TOPIC_ID } from "../lib/constants";
 
-export default function Sidebar({ topics, selectedTopicId, onSelectTopic, onAddTopic }) {
+export default function Sidebar({ topics, selectedTopicId, onSelectTopic, onAddTopic, onDeleteTopic }) {
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState("");
   const [error, setError] = useState("");
@@ -20,9 +21,26 @@ export default function Sidebar({ topics, selectedTopicId, onSelectTopic, onAddT
     }
   }
 
+  async function handleDelete(topic) {
+    if (!window.confirm(`Видалити тему "${topic.name}" разом з усіма картками?`)) return;
+    try {
+      await onDeleteTopic(topic.id);
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
   return (
     <aside className="sidebar">
       <AuthPanel />
+
+      <button
+        className={`topic-btn liked-btn${selectedTopicId === LIKED_TOPIC_ID ? " active" : ""}`}
+        onClick={() => onSelectTopic(LIKED_TOPIC_ID)}
+      >
+        ❤️ Улюблені
+      </button>
+
       <h2>Теми</h2>
       <ul className="topic-list">
         {topics.map((topic) => (
@@ -32,6 +50,14 @@ export default function Sidebar({ topics, selectedTopicId, onSelectTopic, onAddT
               onClick={() => onSelectTopic(topic.id)}
             >
               {topic.name}
+            </button>
+            <button
+              type="button"
+              className="topic-delete"
+              onClick={() => handleDelete(topic)}
+              aria-label={`Видалити тему ${topic.name}`}
+            >
+              ✕
             </button>
           </li>
         ))}

@@ -9,23 +9,29 @@ import Flashcard from "./components/Flashcard";
 import Controls from "./components/Controls";
 import WordListModal from "./components/WordListModal";
 import LoginPage from "./components/LoginPage";
+import { LIKED_TOPIC_ID } from "./lib/constants";
 
 export default function App() {
   const { user, loading: authLoading } = useAuth();
   const bootstrapped = useBootstrap(user);
-  const { topics, addTopic } = useTopics();
+  const { topics, addTopic, deleteTopic } = useTopics();
   const [selectedTopicId, setSelectedTopicId] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
-    if (!selectedTopicId && topics.length) {
-      setSelectedTopicId(topics[0].id);
+    if (selectedTopicId === LIKED_TOPIC_ID) return;
+    const stillExists = topics.some((t) => t.id === selectedTopicId);
+    if (!stillExists) {
+      setSelectedTopicId(topics.length ? topics[0].id : null);
     }
   }, [topics, selectedTopicId]);
 
-  const selectedTopic = topics.find((t) => t.id === selectedTopicId);
-  const { cards, addCard, updateCard, deleteCard } = useCards(selectedTopicId);
-  const { order, currentIndex, flipped, backText, frontText, nextCard, prevCard, shuffle, flipOrNext } =
+  const isLikedView = selectedTopicId === LIKED_TOPIC_ID;
+  const selectedTopic = isLikedView
+    ? { id: LIKED_TOPIC_ID, name: "❤️ Улюблені" }
+    : topics.find((t) => t.id === selectedTopicId);
+  const { cards, addCard, updateCard, deleteCard, toggleLike } = useCards(selectedTopicId);
+  const { order, current, currentIndex, flipped, backText, frontText, nextCard, prevCard, shuffle, flipOrNext } =
     useFlashcards(cards);
 
   useEffect(() => {
@@ -69,6 +75,7 @@ export default function App() {
         selectedTopicId={selectedTopicId}
         onSelectTopic={(id) => setSelectedTopicId(id)}
         onAddTopic={addTopic}
+        onDeleteTopic={deleteTopic}
       />
 
       <main className="app">
@@ -81,7 +88,9 @@ export default function App() {
           frontText={frontText}
           backText={backText}
           flipped={flipped}
+          liked={current?.liked ?? false}
           onClick={flipOrNext}
+          onToggleLike={() => current && toggleLike(current.id, !current.liked)}
           onSwipeLeft={nextCard}
           onSwipeRight={prevCard}
         />
@@ -99,10 +108,12 @@ export default function App() {
         open={modalOpen}
         topicName={selectedTopic?.name}
         cards={cards}
+        isLikedView={isLikedView}
         onClose={() => setModalOpen(false)}
         onAddCard={addCard}
         onUpdateCard={updateCard}
         onDeleteCard={deleteCard}
+        onToggleLike={toggleLike}
       />
     </div>
   );
